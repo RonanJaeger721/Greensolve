@@ -44,7 +44,11 @@ export default function RootLayout({
     ...(company.website ? { url: company.website } : {}),
   };
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${sans.variable} ${serif.variable}`}
+    >
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content

@@ -15,7 +15,7 @@ Includes refined provisional SVG/PNG logo lockups and brandmarks, favicons, resp
 
 ## Browser and responsive checks
 
-Seven Playwright tests passed (26.5 seconds) against the production build. Chromium only; no Safari/Firefox or physical-device testing is claimed.
+Seven Playwright tests passed locally (26.5 seconds) and against the deployed website (51.4 seconds). A further navigation regression test passed locally after adding the Next.js smooth-scroll routing attribute. Chromium only; no Safari/Firefox or physical-device testing is claimed.
 
 - All five routes return HTTP 200, one H1 and valid internal destination routes; no client-side page errors observed.
 - Axe automated WCAG A/AA checks: no reported violations across all five desktop pages. This is not a full manual accessibility certification or screen-reader audit.
@@ -39,4 +39,6 @@ Previews are noindex by default. For public search launch, set the confirmed `NE
 
 Authorized GitHub repository: https://github.com/RonanJaeger721/Greensolve
 
-Vercel preview: pending deployment verification. The connected team is `ronannyaks92-9747s-projects`; no existing Greensolve project was found during intake. The final verified URL and deployment result will be added after release.
+Verified review URL: https://greensolve.vercel.app
+
+Vercel project: greensolve (`prj_GTE6rpigJHwqE7qEcQQnoNUzFYYT`) under the connected team `ronannyaks92-9747s-projects`. Initial deployment `dpl_GLCw3Tdy5YxK6me2NkzxGFKEzJEh` reached READY, with implementation commit `d9d9054`. Vercel assigned the first deployment to the new project's production target; this is a client-review site with noindex enabled, not an approved commercial launch. The live homepage, service page, contact state, routes, responsive matrix and enquiry draft flow were inspected. The repository is linked for subsequent Git deployments.

@@ -7,6 +7,31 @@ const pages = [
   "/our-approach",
   "/contact",
 ];
+test("internal page navigation settles at the top and preserves enquiry anchors", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 650, height: 650 });
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "Explore project management", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/project-management$/);
+  // Catch a delayed smooth scroll left over from the previous page's focused CTA.
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(() => scrollY)).toBeLessThan(5);
+  await page
+    .getByRole("link", { name: "Discuss your project", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/contact#enquiry$/);
+  await expect
+    .poll(() =>
+      page.locator("#enquiry").evaluate((el) => {
+        const top = el.getBoundingClientRect().top;
+        return top > 80 && top < 300;
+      }),
+    )
+    .toBe(true);
+});
 test("all five routes render accessible, honest content and real destinations", async ({
   page,
 }) => {
